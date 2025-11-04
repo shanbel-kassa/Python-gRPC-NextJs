@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package csvupload;
+
+service CsvService {
+  rpc Upload(stream UploadRequest) returns (UploadResponse) {}
+}
+
+message UploadRequest {
+  oneof payload {
+    FileMeta meta = 1;
+    bytes chunk = 2;
+  }
+}
+
+message FileMeta {
+  string filename = 1;
+}
+
+message UploadResponse {
+  string file_id = 1;
+  string download_url = 2;
+  int32 departments = 3;
+}
